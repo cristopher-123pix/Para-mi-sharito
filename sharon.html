@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sharon con Amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@400;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-pastel: #ffe5ec; 
+            --rosa-fuerte-claro: #ff85a1; 
+            --rosa-fuerte-oscuro: #ff477e; 
+            --texto-oscuro: #640d14; 
+        }
+
+        body {
+            background-color: var(--rosa-pastel);
+            color: var(--texto-oscuro);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; 
+        }
+
+        .title-container {
+            position: relative;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.8rem;
+            color: var(--texto-oscuro);
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 650px;
+            height: 250px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.4); 
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+        }
+
+        #lyrics-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease; /* Transición suave para ocultarse */
+        }
+
+        #lyrics {
+            font-size: 1.8rem;
+            line-height: 1.3;
+            color: var(--texto-oscuro); 
+            font-weight: 600;
+        }
+
+        #lyrics::after {
+            content: "|";
+            color: var(--rosa-fuerte-oscuro);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        #final-message {
+            position: absolute;
+            width: 90%;
+            font-family: 'Caveat', cursive;
+            font-size: 2.4rem;
+            color: var(--texto-oscuro);
+            background-color: white; 
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.8s ease-out, transform 1.8s ease-out;
+            pointer-events: none; 
+        }
+
+        #final-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .controls { 
+            margin-top: 40px; 
+            z-index: 10; 
+        }
+
+        button {
+            background: var(--rosa-fuerte-oscuro);
+            border: none;
+            padding: 12px 40px;
+            color: white;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(219, 22, 47, 0.3);
+            transition: all 0.3s;
+        }
+
+        button:hover { 
+            transform: scale(1.05); 
+            background: var(--rosa-fuerte-claro); 
+        }
+
+        .heart-float {
+            position: absolute;
+            color: var(--rosa-fuerte-oscuro);
+            pointer-events: none;
+            animation: float 4s linear forwards;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0); opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title-container">
+        <h1>Para mi amoshitoo 💌</h1>
+    </div>
+    
+    <div class="content-wrapper">
+        <div id="lyrics-container">
+            <p id="lyrics">Presiona el botón para comenzar😲</p>
+        </div>
+        
+        <div id="final-message">
+            Esto lo hice con musho amor mi niña espero te haya gustado <br>
+            te amoooooo mi amoshitooooooooooo❤️
+        </div>
+    </div>
+
+    <audio id="audio" src="https://files.catbox.moe/9r6g1e.mp3"></audio>
+
+    <div class="controls">
+        <button id="playBtn" onclick="playMusic()">▶ Escuchar con amor</button>
+    </div>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const lyricsDisp = document.getElementById('lyrics');
+        const lyricsContainer = document.getElementById('lyrics-container');
+        const finalMessage = document.getElementById('final-message');
+        const playBtn = document.getElementById('playBtn');
+        let indexActual = -1;
+        let escribiendo = false;
+        let mensajeMostrado = false;
+
+        const lineas = [
+            { t: 36, text: "Te vi llegar del brazo de un amigo..." },
+            { t: 40, text: "Cuando entraste al bar🍻 y te caíste al piso" },
+            { t: 44, text: "Me tiraste el pingüino🐧, me tiraste el sifón" },
+            { t: 48, text: "Estallaron los vidrios de mi corazón ✨" },
+            { t: 52, text: "Te vi bailar💃, brillando con tu ausencia✨" },
+            { t: 57, text: "Sin sentir piedad🥺 chocando con las mesas" },
+            { t: 60, text: "Te burlaste de todos🤣, te reíste de mí😀" },
+            { t: 65, text: "Tus amigos escaparon de vos🏃‍➡️" },
+            { t: 68, text: "Y a mí me volvió loco tu forma de ser🤪😍" },
+            { t: 77, text: "Tu egoísmo y tu soledad🙍" },
+            { t: 82, text: "Son estrellas✨ en la noche de la mediocridad🌃" },
+            { t: 86, text: "Me vuelve loco🤪 tu forma de ser😻" },
+            { t: 90, text: "A mí me volvió loco🤪 tu forma de ser😻" },
+            { t: 95, text: "Tu egoísmo y tu soledad🙍" },
+            { t: 99, text: "Son joyas✨en el barro de la mediocridad" }
+        ];
+
+        function escribirTexto(texto, i = 0) {
+            if (i === 0) {
+                lyricsDisp.innerText = "";
+                escribiendo = true;
+            }
+            if (i < texto.length) {
+                lyricsDisp.innerText += texto.charAt(i);
+                setTimeout(() => escribirTexto(texto, i + 1), 60); 
+            } else {
+                escribiendo = false;
+            }
+        }
+
+        function playMusic() {
+            playBtn.style.display = 'none'; 
+            startHearts();
+            audio.currentTime = 36;
+            audio.play();
+        }
+
+        audio.ontimeupdate = () => {
+            const current = audio.currentTime;
+            const indice = lineas.findLastIndex(l => current >= l.t);
+
+            if (indice !== -1 && indice !== indexActual && !escribiendo && current < 105) {
+                indexActual = indice;
+                escribirTexto(lineas[indice].text);
+            }
+
+            // A los 105 segundos ocurre el cambio de vista, pero la música SIGUE
+            if (current >= 105 && !mensajeMostrado) {
+                mensajeMostrado = true;
+                lyricsContainer.style.opacity = '0';
+                setTimeout(() => {
+                    finalMessage.classList.add('show');
+                }, 800);
+            }
+
+            // Detención definitiva de la música a los 139 segundos
+            if (current >= 137) {
+                audio.pause();
+            }
+        };
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.top = "100vh";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 700);
+        }
+    </script>
+</body>
+</html>
